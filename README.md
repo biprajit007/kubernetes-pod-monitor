@@ -1,16 +1,50 @@
-# Kubernetes Pod Monitor
+# kubernetes-pod-monitor
 
-Queries pod state and restart counts from a namespace.
+A Python script that shells out to kubectl, reads pod JSON for a namespace, and prints each pod phase with its total restart count.
 
-## Features
-- Uses `kubectl` JSON output
-- Highlights phases and restart counts
-- Namespace parameter
+## Key features
+
+- Namespace argument with default=default
+- Reads pod data from kubectl get pods -o json
+- Summarizes phase and restart counts
+
+## Project structure
+
+- `monitor.py` — kubectl wrapper and output formatter
+
+## Requirements
+
+- Python 3.9+
+- kubectl configured with access to the cluster
+
+## Setup
+
+```bash
+git clone https://github.com/biprajit007/kubernetes-pod-monitor.git
+cd kubernetes-pod-monitor
+```
 
 ## Usage
+
+### Monitor the default namespace
+
+```bash
+python3 monitor.py
+```
+
+### Monitor another namespace
+
 ```bash
 python3 monitor.py kube-system
 ```
 
-## Disclaimer
-Requires a working kubeconfig and `kubectl` access.
+## Sample output
+
+```text
+nginx-abc123	phase=Running	restarts=0
+```
+
+## Limitations / next improvements
+
+- No watch mode, filtering, or structured output
+- Requires kubectl to be installed and already authenticated
